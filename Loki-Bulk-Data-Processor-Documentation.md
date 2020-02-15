@@ -66,29 +66,33 @@ The model objects can then be initialised as normal, added to an IEnumerable col
 	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`await _bulkProcessor.SaveAsync(models, "TableA");`<br />
 `}`<br />
 
-### Saving a DataTable object
+### Saving a DataTable Object
 
-If passing in a Data Table to the SaveAsync() method, the column names of the Data Table must also match the column names of the Database table. Given the example of TableA above, the column headers would be adding using the code below:
+The Loki Bulk Data Processor can also process Asp.Net Core Data Tables, available in the **System.Data.DataTable** namespace.
 
-dataTable.Columns.Add(new DataColumn("ColumnA"));
-dataTable.Columns.Add(new DataColumn("ColumnB"));
+As per saving IEnumerable collections, the column names of the Data Table must also match the column names of the Database table. Given the previous example of the Database table above (**TableA**), the column headers can be added using the code below:
+
+`var dataTable = new DataTable();`<br />
+`dataTable.Columns.Add(new DataColumn("ColumnA"));`<br />
+`dataTable.Columns.Add(new DataColumn("ColumnB"));`
 
 DataRows can then be added to the Data Table:
 
-var dataRow = dataTable.NewRow();
-dataRow["ColummA"] = id;
-dataRow["ColumnB"] = stringValue;
+`var dataRow = dataTable.NewRow();`<br />
+`dataRow["ColummA"] = 1;`<br />
+`dataRow["ColumnB"] = "A string value";`<br />
+`dataTable.Rows.Add(dataRow);`
 
-dataTable.Rows.Add(dataRow);
+The Data Table can then be saved as per the example below:
 
-The SaveAsync() method can then be called as follows:
+`public async Task SaveModelsAsync()`<br />
+`{`<br />
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`await _bulkProcessor.SaveAsync(dataTable, "TableA");`<br />
+`}`<br />
 
-public async Task SaveModelsAsync()
-{
-	await _bulkProcessor.SaveAsync(dataTable, "TableA");
-}
+## Optional Settings
 
 There are two optional properties that can be set on the BulkProcessor class:
 
-TimeOut (Default 30) - Number Of Seconds for the operation to complete before timing out;
-BatchSize (Default 5000) - Number of rows in each batch sent to the server.
+* **TimeOut (Default 30)** - Number Of Seconds for the operation to complete before timing out;
+* **BatchSize (Default 5000)** - Number of rows in each batch sent to the server.
