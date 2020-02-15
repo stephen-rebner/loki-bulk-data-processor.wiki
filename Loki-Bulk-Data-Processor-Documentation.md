@@ -8,7 +8,7 @@ Alternatively, the Bulk Data Processor can take advantage of the inbuilt Asp.Net
 
 `services.AddLokiBulkDataProcessor(connectionString);`
 
-The Bulk Processor can then be injected into the Constructor of you class as follows:
+The Bulk Processor can then be injected into the Constructor of your class as follows:
 
 `private IBulkProcessor _bulkProcessor;`
 
