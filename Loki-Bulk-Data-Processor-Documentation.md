@@ -22,7 +22,7 @@ The Bulk Processor can then be injected into the Constructor of your class as fo
 
 ## Usage
 
-The Loki Bulk Data Processor has 2 methods available for adding data:
+The Loki Bulk Data Processor has 2 methods available for saving data:
 
 * `_bulkProcessor.SaveAsync(IEnumerable<YourModel>() models, string destinationTableName);`
 * `_bulkProcessor.SaveAsync(DataTable dataTable, string destinationTableName);`
