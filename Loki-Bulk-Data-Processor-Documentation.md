@@ -27,6 +27,8 @@ The Loki Bulk Data Processor has 2 methods available for adding data:
 * `_bulkProcessor.SaveAsync(IEnumerable<YourModel>() models, string destinationTableName);`
 * `_bulkProcessor.SaveAsync(DataTable dataTable, string destinationTableName);`
 
+### Saving an IEnumerable Collection
+
 Column mappings are not yet available, so if you are passing an IEnumerable collection to the SaveAsync() method, the Property names on your model object must match the column names of your Database Table. The destinationTableName parameter must also match the table name you are saving to.
 
 For example, given this database table below:
@@ -52,17 +54,19 @@ For example, given this database table below:
 A data model object would have to be created like the one below:
 
 `public class ModelObject`<br />
-{
-	public int ColumnA { get; set; }
-	public string ColumnB { get; set; }
-} 
+`{`<br/>
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`public int ColumnA { get; set; }`<br/>
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`public string ColumnB { get; set; }`<br/>
+`}` 
 
 The model objects can then be initialised as normal, added to an IEnumerable collection, and passed to the SaveAsync() method as per the following example:
 
-public async Task SaveModelsAsync()
-{
-	await _bulkProcessor.SaveAsync(models, "TableA");
-}
+`public async Task SaveModelsAsync()`<br />
+`{`<br />
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`await _bulkProcessor.SaveAsync(models, "TableA");`<br />
+`}`<br />
+
+### Saving a DataTable object
 
 If passing in a Data Table to the SaveAsync() method, the column names of the Data Table must also match the column names of the Database table. Given the example of TableA above, the column headers would be adding using the code below:
 
