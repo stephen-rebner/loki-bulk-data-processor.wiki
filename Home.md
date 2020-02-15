@@ -1,6 +1,6 @@
 ## Instantiation / Dependency Injection
 
-The Bulk Data Processor Class is available in the Loki.BulkDataProcessor namespace and can be instantiated by passing in the connection string into the constructor:
+The Bulk Data Processor Class is available in the Loki.BulkDataProcessor namespace and can be instantiated by passing a connection string into the constructor:
 
 `var bulkProcessor = new BulkProcessor(connectionString);`
 
