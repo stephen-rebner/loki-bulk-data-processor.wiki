@@ -29,7 +29,7 @@ The Loki Bulk Data Processor has 2 methods available for saving data:
 
 ### Saving an IEnumerable Collection
 
-Column mappings are not yet available, so if you are passing an IEnumerable collection to the SaveAsync() method, the Property names on your model object must match the column names on your Database Table. The destinationTableName parameter must also match the table name you are saving to.
+Column mappings are not yet available, so if you are passing an IEnumerable collection to the SaveAsync() method, the Property names on your model object must match the column names on your Database Table. The **destinationTableName** parameter must also match the table name you are saving to.
 
 For example, given this database table below:
 
