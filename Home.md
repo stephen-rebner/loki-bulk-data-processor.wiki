@@ -1,10 +1,6 @@
 ## Instantiation / Dependency Injection
 
-The Bulk Data Processor Class is available in the Loki.BulkDataProcessor namespace and can be instantiated by passing a connection string into the constructor:
-
-`var bulkProcessor = new BulkProcessor(connectionString);`
-
-Alternatively, the Bulk Data Processor can take advantage of the inbuilt Asp.Net Core Dependancy Injection framework by adding the <b>Loki.BulkDataProcessor.DependancyInjection</b> namespace into the StartUp.cs file, and adding the following code in the ConfigureServices() method:
+The Loki Bulk Data Processor must be setup using the Asp.Net Core Dependancy Injection framework by adding the <b>Loki.BulkDataProcessor.DependancyInjection</b> namespace into the StartUp.cs file, and adding the following code in the ConfigureServices() method:
 
 `services.AddLokiBulkDataProcessor(connectionString);`
 
