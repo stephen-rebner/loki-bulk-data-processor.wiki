@@ -174,4 +174,4 @@ In order for the mappings to be picked up, the Startup class needs to be updated
 
 See https://docs.microsoft.com/en-us/dotnet/api/system.reflection.assembly?view=netcore-3.1 for further Assembly class methods.
 
-**Note:** _Using a mapping is an all or nothing approach - you cannot mix and match this approach with the other approach of letting the Bulk Data Processor map the properties for you. For example if you were to only map the **PostTitle** property / column, then the Bulk Data Processor would only attempt to insert this properties / column data into the database, with all other property / columns copied as null values._
+**Note:** _Using a mapping is an all or nothing approach - you cannot mix and match this approach with the other approach of letting the Bulk Data Processor map the properties for you. For example, if you were to only map the **PostTitle** property / column, then the Bulk Data Processor would only attempt to insert this properties / column data into the database, with all other property / columns copied as null values._
