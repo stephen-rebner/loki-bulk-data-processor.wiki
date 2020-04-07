@@ -139,7 +139,7 @@ The DTO can be mapped by creating a new mapping class that inherits from the Mod
 
 `public PostDtoMapping()`<br />
 `{` <br />
-            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Map(x => x.PostTitle).ToDestinationColumn("Title")`;
-            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Map(x => x.PostContent).ToDestinationColumn("Content")`;
-            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Map(x => x.SomeBlogId).ToDestinationColumn("BlogId")`;
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Map(x => x.PostTitle).ToDestinationColumn("Title");` <br />
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Map(x => x.PostContent).ToDestinationColumn("Content");`<br />
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Map(x => x.SomeBlogId).ToDestinationColumn("BlogId");`<br />
         `}`
