@@ -131,10 +131,15 @@ And the following preexisting DTO object in the solution:
 `{`<br/>
 	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`public string PostContent { get; set; }`<br/>
 	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`public string PostTitle { get; set; }`<br/>
-        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`public string BlogId { get; set; }`<br/>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`public string SomeBlogId { get; set; }`<br/>
 `}` 
 
 The DTO can be mapped by creating a new mapping class that inherits from the ModelMapping class under the **Loki.BulkDataProcessor.Mappings** namespace:
 
 
-
+`public PostDtoMapping()`<br />
+`{` <br />
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Map(x => x.PostTitle).ToDestinationColumn("Title")`;
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Map(x => x.PostContent).ToDestinationColumn("Content")`;
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Map(x => x.SomeBlogId).ToDestinationColumn("BlogId")`;
+        `}`
