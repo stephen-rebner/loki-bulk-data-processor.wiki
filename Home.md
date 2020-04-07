@@ -155,6 +155,19 @@ Alternatively, if processing this data structure in the form of a Data Table, th
             }
         }
 
+The mapping above will be used for any data table created in memory which has a table name of "PostDataTable". Here is a code example of how this data table would be created:
+
+    var dataTable = new DataTable { TableName = "PostDataTable" };
+    dataTable.Columns.Add(new DataColumn("PostTitle"));
+    dataTable.Columns.Add(new DataColumn("PostContent"));
+    dataTable.Columns.Add(new DataColumn("SomeBlogId"));
+
+    var dataRow = dataTable.NewRow();
+    dataRow["PostTitle"] = "A title";
+    dataRow["PostContent"] = "Some content";
+    dataRow["SomeBlogId"] = 1;
+    dataTable.Rows.Add(dataRow);
+
 In order for the mappings to be picked up, the Startup file needs to be updated to include the Assembly that the mapping classes are located. Here is an example of doing this, using the **GetAssembly()** method and passing in the type of the PostDtoMapping, which will load the assembly to which the mapping belongs:
 
     services.AddLokiBulkDataProcessor(connectionString, Assembly.GetAssembly(typeof(PostDtoMapping)));
