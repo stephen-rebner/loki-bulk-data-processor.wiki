@@ -125,4 +125,16 @@ As an example, lets say we had the following table in the database:
 	</tbody>
 </table>
 
+And the following preexisting DTO object in the solution:
+
+`public class PostDto`<br />
+`{`<br/>
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`public string PostContent { get; set; }`<br/>
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`public string PostTitle { get; set; }`<br/>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`public string BlogId { get; set; }`<br/>
+`}` 
+
+The DTO can be mapped by creating a new mapping class that inherits from the ModelMapping class under the **Loki.BulkDataProcessor.Mappings** namespace:
+
+
 
