@@ -143,3 +143,10 @@ The DTO can be mapped by creating a new mapping class that inherits from the Mod
             &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Map(x => x.PostContent).ToDestinationColumn("Content");`<br />
             &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Map(x => x.SomeBlogId).ToDestinationColumn("BlogId");`<br />
         `}`
+
+In order for the mapping to be picked up, the Startup file needs to be updated to include the Assembly that the mapping classes are located. Here is an example of doing this, using the **GetAssembly()** method and passing in the type of the PostDtoMapping, which will load the assembly to which the mapping belongs:
+
+`services.AddLokiBulkDataProcessor(connectionString, Assembly.GetAssembly(typeof(PostDtoMapping)));`
+
+See https://docs.microsoft.com/en-us/dotnet/api/system.reflection.assembly?view=netcore-3.1 for further Assembly class methods.
+
