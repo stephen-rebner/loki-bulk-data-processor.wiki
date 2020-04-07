@@ -92,7 +92,7 @@ There are two optional properties that can be set on the BulkProcessor class:
 
 ## Mapping Support (Version 3+)
 
-The Bulk Data Processor now supports mapping for both model objects and data tables, enabling the use of model objects / data tables, in which the properties / columns do not match the column names of the destination database table.
+The Bulk Data Processor now supports mapping for both model objects and data tables, in which the properties / columns do not match the column names of the destination database table.
 
 As an example, lets say we had the following table in the database:
 
@@ -140,6 +140,8 @@ The DTO can be mapped by creating a new mapping class that inherits from the **M
         Map(x => x.PostContent).ToDestinationColumn("Content");
         Map(x => x.SomeBlogId).ToDestinationColumn("BlogId");
     }
+
+Note: Using a mapping is an all or nothing approach - you cannot mix and match this approach with the other approach of letting the Bulk Data Processor map the properties for you. For example if you were to only map the **PostTitle** property, then the Bulk Data Processor would only insert this properties data into the database, with all other columns copied as null values.
 
 Alternatively, if processing this data structure in the form of a Data Table, the following mapping class should be created which inherits from DataTableMapping, which is also located under the **Loki.BulkDataProcessor.Mappings** namespace:
 
