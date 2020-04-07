@@ -1,6 +1,6 @@
 ## Instantiation / Dependency Injection
 
-The Loki Bulk Data Processor must be setup using the Asp.Net Core Dependancy Injection framework by adding the <b>Loki.BulkDataProcessor.DependancyInjection</b> namespace into the StartUp.cs file, and adding the following code in the ConfigureServices() method:
+The Bulk Data Processor must be setup using the Asp.Net Core Dependancy Injection framework by adding the <b>Loki.BulkDataProcessor.DependancyInjection</b> namespace into the StartUp.cs file, and adding the following code in the ConfigureServices() method:
 
 `services.AddLokiBulkDataProcessor(connectionString);`
 
@@ -18,7 +18,7 @@ The Bulk Processor can then be injected into the Constructor of your class as fo
 
 ## Usage
 
-The Loki Bulk Data Processor has 2 methods available for saving data:
+The Bulk Data Processor has 2 methods available for saving data:
 
 * `_bulkProcessor.SaveAsync(IEnumerable<YourModel>() models, string destinationTableName);`
 * `_bulkProcessor.SaveAsync(DataTable dataTable, string destinationTableName);`
@@ -64,9 +64,9 @@ The model objects can then be initialised as normal, added to an IEnumerable col
 
 ### Saving a DataTable Object
 
-The Loki Bulk Data Processor can also process Asp.Net Core Data Tables, available in the **System.Data.DataTable** namespace.
+The Bulk Data Processor can also process Asp.Net Core data tables, available in the **System.Data.DataTable** namespace.
 
-As per saving IEnumerable collections, the column names of the Data Table must also match the column names of the Database table. Given the previous example of the Database table above (**TableA**), the column headers can be added using the code below:
+As per saving IEnumerable collections, the column names of the data table must also match the column names of the Database table. Given the previous example of the Database table above (**TableA**), the column headers can be added using the code below:
 
 `var dataTable = new DataTable();`<br />
 `dataTable.Columns.Add(new DataColumn("ColumnA"));`<br />
@@ -92,4 +92,37 @@ There are two optional properties that can be set on the BulkProcessor class:
 
 * **TimeOut (Default 30)** - Number Of Seconds for the operation to complete before timing out;
 * **BatchSize (Default 5000)** - Number of rows in each batch sent to the server.
+
+## Mapping Support (Version 3+)
+
+The Bulk Data Processor now supports mapping for both model objects and data tables, enabling the use of model objects / data tables, in which the properties / columns do not match the column names of the destination database table.
+
+As an example, lets say we had the following table in the database:
+
+<table>
+	<thead>
+		<tr>
+			<td colspan="2">Posts</td>
+		</tr>
+	</thead>
+	<tbody>
+		<tr>
+			<td>Id</td>
+			<td>int</td>
+		</tr>
+		<tr>
+			<td>Title</td>
+			<td>nVarchar</td>
+		</tr>
+                 <tr>
+			<td>Content</td>
+			<td>nVarchar</td>
+		</tr>
+                 <tr>
+			<td>BlogId</td>
+			<td>int</td>
+		</tr>
+	</tbody>
+</table>
+
 
