@@ -134,7 +134,7 @@ And the following preexisting DTO object in the solution:
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`public string SomeBlogId { get; set; }`<br/>
 `}` 
 
-The DTO can be mapped by creating a new mapping class that inherits from the ModelMapping class under the **Loki.BulkDataProcessor.Mappings** namespace:
+The DTO can be mapped by creating a new mapping class that inherits from the **ModelMapping** class under the **Loki.BulkDataProcessor.Mappings** namespace:
 
 
 `public PostDtoMapping()`<br />
@@ -144,7 +144,21 @@ The DTO can be mapped by creating a new mapping class that inherits from the Mod
             &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Map(x => x.SomeBlogId).ToDestinationColumn("BlogId");`<br />
         `}`
 
-In order for the mapping to be picked up, the Startup file needs to be updated to include the Assembly that the mapping classes are located. Here is an example of doing this, using the **GetAssembly()** method and passing in the type of the PostDtoMapping, which will load the assembly to which the mapping belongs:
+Alternatively, if processing this data structure in the form of a Data Table, the following mapping class should be created which inherits from DataTableMapping, which is also located under the **Loki.BulkDataProcessor.Mappings** namespace:
+
+`public class PostDataTableMapping : DataTableMapping` <br />
+    `{` <br />
+        `public override string SourceTableName => "PostDataTable";`
+
+        `public PostDataTableMapping()` <br />
+        `{`<br />
+            `Map("PostTitle").ToDestinationColumn("Title");`<br />
+            `Map("PostContent").ToDestinationColumn("Content");`<br />
+            `Map("SomeBlogId").ToDestinationColumn("BlogId");`<br />
+        `}`<br />
+    `}`
+
+In order for the mappings to be picked up, the Startup file needs to be updated to include the Assembly that the mapping classes are located. Here is an example of doing this, using the **GetAssembly()** method and passing in the type of the PostDtoMapping, which will load the assembly to which the mapping belongs:
 
 `services.AddLokiBulkDataProcessor(` <br />
  &nbsp;&nbsp;&nbsp;&nbsp;`connectionString,` <br />
