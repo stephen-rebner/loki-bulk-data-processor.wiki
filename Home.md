@@ -146,17 +146,17 @@ The DTO can be mapped by creating a new mapping class that inherits from the **M
 
 Alternatively, if processing this data structure in the form of a Data Table, the following mapping class should be created which inherits from DataTableMapping, which is also located under the **Loki.BulkDataProcessor.Mappings** namespace:
 
-`public class PostDataTableMapping : DataTableMapping` <br />
-    `{` <br />
-        `public override string SourceTableName => "PostDataTable";`
+        public class PostDataTableMapping : DataTableMapping`
+        {
+            public override string SourceTableName => "PostDataTable";
 
-        `public PostDataTableMapping()` <br />
-        `{`<br />
-            `Map("PostTitle").ToDestinationColumn("Title");`<br />
-            `Map("PostContent").ToDestinationColumn("Content");`<br />
-            `Map("SomeBlogId").ToDestinationColumn("BlogId");`<br />
-        `}`<br />
-    `}`
+            public PostDataTableMapping()
+            {
+                Map("PostTitle").ToDestinationColumn("Title");
+                Map("PostContent").ToDestinationColumn("Content");
+                Map("SomeBlogId").ToDestinationColumn("BlogId");
+            }
+        }
 
 In order for the mappings to be picked up, the Startup file needs to be updated to include the Assembly that the mapping classes are located. Here is an example of doing this, using the **GetAssembly()** method and passing in the type of the PostDtoMapping, which will load the assembly to which the mapping belongs:
 
