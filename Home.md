@@ -84,23 +84,26 @@ As per saving IEnumerable collections, the column names of the data table must a
 
 ```C#
     var dataTable = new DataTable();
+
     dataTable.Columns.Add(new DataColumn("ColumnA"));
     dataTable.Columns.Add(new DataColumn("ColumnB"));
+```
 
 DataRows can then be added to the Data Table:
 
+```C#
     var dataRow = dataTable.NewRow();
+
     dataRow["ColummA"] = 1;
     dataRow["ColumnB"] = "A string value";
     dataTable.Rows.Add(dataRow);
+```
 
 The Data Table can then be saved as per the example below:
 
-    public async Task SaveModelsAsync()
-    {
-        await _bulkProcessor.SaveAsync(dataTable, "TableA");
-    }
 ```C#
+    await _bulkProcessor.SaveAsync(dataTable, "TableA");
+```
 
 ## Optional Settings
 
