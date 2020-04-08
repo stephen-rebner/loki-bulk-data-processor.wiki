@@ -110,7 +110,7 @@ DataRows can then be added to the Data Table:
   dataTable.Rows.Add(dataRow);
 ```
 
-The Data Table can then be saved as per the example below:
+The data table can then be saved as per the example below:
 
 ```C#
   await _bulkProcessor.SaveAsync(dataTable, "TableA");
