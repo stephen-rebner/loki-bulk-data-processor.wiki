@@ -38,7 +38,7 @@ And:
 
 When passing an IEnumerable collection to the SaveAsync() method, the Bulk Data Processor will attempt to match the Property names on your model object with the column names on your Database Table. 
 
-In order for the for the Bulk Data Processor to be able to do this, the property names must match the column names on the destination database table *exactly*. The **destinationTableName** parameter must also match the table name you are saving to.
+By default in order for the for the Bulk Data Processor to be able to do this, the property names must match the column names on the destination database table *exactly*. The **destinationTableName** parameter must also match the table name you are saving to.
 
 For example, given this database table below:
 
