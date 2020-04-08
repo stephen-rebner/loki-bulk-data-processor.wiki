@@ -2,16 +2,20 @@
 
 The Bulk Data Processor must be setup using the Asp.Net Core Dependancy Injection framework by adding the <b>Loki.BulkDataProcessor.DependancyInjection</b> namespace into the StartUp.cs file, and adding the following code in the ConfigureServices() method:
 
+```C#
     services.AddLokiBulkDataProcessor(connectionString);
+```
 
 The Bulk Processor can then be injected into the Constructor of your class as follows:
 
+```C#
     private IBulkProcessor _bulkProcessor;
 
     public ClassA(IBulkProcessor bulkProcessor)
     {
 	    _bulkProcessor = bulkProcessor;
     }
+```
 
 ## Usage
 
@@ -48,33 +52,37 @@ For example, given this database table below:
 
 A data model object would have to be created like the one below:
 
+```C#
     public class ModelObject
     {
         public int ColumnA { get; set; }
         public string ColumnB { get; set; }
     }
+```
 
 The model object(s) can then be initialised as normal, added to an IEnumerable collection, and passed to the SaveAsync() method as per the following example:
 
+```C#
     public async Task SaveModelsAsync()
     {
         var modelObject = new ModelObject
         {
             ColumnA = 1,
-            ColumnB = "A string value)
+            ColumnB = "A string value"
         }
 
         var modelList = new List<ModelObject> { modelObject };
 
         await _bulkProcessor.SaveAsync(modelList, "TableA");
     }
-
+```
 ### Saving a DataTable Object
 
 The Bulk Data Processor can also process Asp.Net Core data tables, available in the **System.Data.DataTable** namespace.
 
 As per saving IEnumerable collections, the column names of the data table must also match the column names of the Database table. Given the previous example of the Database table above (**TableA**), the column headers can be added using the code below:
 
+```C#
     var dataTable = new DataTable();
     dataTable.Columns.Add(new DataColumn("ColumnA"));
     dataTable.Columns.Add(new DataColumn("ColumnB"));
@@ -92,6 +100,7 @@ The Data Table can then be saved as per the example below:
     {
         await _bulkProcessor.SaveAsync(dataTable, "TableA");
     }
+```C#
 
 ## Optional Settings
 
@@ -134,25 +143,29 @@ As an example, lets say we had the following table in the database:
 
 And the following preexisting DTO object in the solution:
 
+```C#
     public class PostDto
     {
         public string PostContent { get; set; }
         public string PostTitle { get; set; }
         public string SomeBlogId { get; set; }
     }
+```
 
 The DTO can be mapped by creating a new mapping class that inherits from the **ModelMapping** class under the **Loki.BulkDataProcessor.Mappings** namespace:
 
-
+```C#
     public PostDtoMapping()
     {
         Map(x => x.PostTitle).ToDestinationColumn("Title");
         Map(x => x.PostContent).ToDestinationColumn("Content");
         Map(x => x.SomeBlogId).ToDestinationColumn("BlogId");
     }
+```
 
 Alternatively, if processing this data structure in the form of a Data Table, the following mapping class should be created which inherits from DataTableMapping, which is also located under the **Loki.BulkDataProcessor.Mappings** namespace:
 
+```C#
         public class PostDataTableMapping : DataTableMapping
         {
             public override string SourceTableName => "PostDataTable";
@@ -164,9 +177,11 @@ Alternatively, if processing this data structure in the form of a Data Table, th
                 Map("SomeBlogId").ToDestinationColumn("BlogId");
             }
         }
+```
 
 The mapping above will be used for any data table created in memory which has a table name of "PostDataTable". Here is a code example of how this data table would be created:
 
+```C#
     var dataTable = new DataTable { TableName = "PostDataTable" };
     dataTable.Columns.Add(new DataColumn("PostTitle"));
     dataTable.Columns.Add(new DataColumn("PostContent"));
@@ -177,10 +192,13 @@ The mapping above will be used for any data table created in memory which has a 
     dataRow["PostContent"] = "Some content";
     dataRow["SomeBlogId"] = 1;
     dataTable.Rows.Add(dataRow);
+```
 
 In order for the mappings to be picked up, the Startup class needs to be updated to include the Assembly that the mapping classes are located in. Here is an example of doing this, using the **GetAssembly()** method and passing in the type of the PostDtoMapping, which will load the assembly to which the mapping belongs:
 
+```C#
     services.AddLokiBulkDataProcessor(connectionString, Assembly.GetAssembly(typeof(PostDtoMapping)));
+```
 
 The assembly method is an optional parameter - if not using any mappings there is no need to update the **AddLokiBulkDataProcessor()** method in the Startup class.
 
