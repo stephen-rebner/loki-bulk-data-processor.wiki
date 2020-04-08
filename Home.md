@@ -96,6 +96,7 @@ DataRows can then be added to the Data Table:
 
     dataRow["ColummA"] = 1;
     dataRow["ColumnB"] = "A string value";
+
     dataTable.Rows.Add(dataRow);
 ```
 
