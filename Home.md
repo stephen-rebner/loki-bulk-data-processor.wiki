@@ -224,7 +224,7 @@ Note that we are overridding the *SourceTableName* property - this property will
   dataTable.Rows.Add(dataRow);
 ```
 
-In order for the mappings to be picked up, the Startup.cs filed needs to be updated to include the Assembly that the mapping classes are located in. Here is an example of doing this, using the **GetAssembly()** method and passing in the type of the PostDtoMapping, which will load the assembly to which the mapping belongs:
+In order for the mappings to be picked up, the Startup.cs file needs to be updated to include the Assembly that the mapping classes are located in. Here is an example of doing this, using the **GetAssembly()** method and passing in the type of the PostDtoMapping, which will load the assembly to which the mapping belongs:
 
 ```C#
   public void ConfigureServices(IServiceCollection services)
