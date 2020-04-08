@@ -17,12 +17,12 @@ The Bulk Processor can then be injected into the Constructor of your class as fo
 
 The Bulk Data Processor has 2 methods available for saving data:
 
-* `_bulkProcessor.SaveAsync(IEnumerable<YourModel>() models, string destinationTableName);`
-* `_bulkProcessor.SaveAsync(DataTable dataTable, string destinationTableName);`
+* _bulkProcessor.SaveAsync(IEnumerable<YourModel>() models, string destinationTableName);
+* _bulkProcessor.SaveAsync(DataTable dataTable, string destinationTableName);
 
 ### Saving an IEnumerable Collection
 
-Column mappings are not yet available, so if you are passing an IEnumerable collection to the SaveAsync() method, the Property names on your model object must match the column names on your Database Table. The **destinationTableName** parameter must also match the table name you are saving to.
+When passing an IEnumerable collection to the SaveAsync() method, the Bulk Data Processor will attempt to match the Property names on your model object with the column names on your Database Table. In order for the for the Bulk Data Processor to be able to do this, the property names must match the column names on the destination database table *exactly*. The **destinationTableName** parameter must also match the table name you are saving to.
 
 For example, given this database table below:
 
@@ -38,7 +38,7 @@ For example, given this database table below:
 			<td>int</td>
 		</tr>
 		<tr>
-			<td>ColumnA</td>
+			<td>ColumnB</td>
 			<td>nVarchar</td>
 		</tr>
 	</tbody>
@@ -52,11 +52,19 @@ A data model object would have to be created like the one below:
         public string ColumnB { get; set; }
     }
 
-The model objects can then be initialised as normal, added to an IEnumerable collection, and passed to the SaveAsync() method as per the following example:
+The model object(s) can then be initialised as normal, added to an IEnumerable collection, and passed to the SaveAsync() method as per the following example:
 
     public async Task SaveModelsAsync()
     {
-        await _bulkProcessor.SaveAsync(models, "TableA");
+        var modelObject = new ModelObject
+        {
+            ColumnA = 1,
+            ColumnB = "A string value)
+        }
+
+        var modelList = new List<ModelObject> { modelObject };
+
+        await _bulkProcessor.SaveAsync(modelList, "TableA");
     }
 
 ### Saving a DataTable Object
