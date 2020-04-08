@@ -5,7 +5,7 @@ The Bulk Data Processor must be setup using the Asp.Net Core Dependancy Injectio
 ```C#
     public void ConfigureServices(IServiceCollection services)
     {
-        services.AddLokiBulkDataProcessor(connectionString, Assembly.GetExecutingAssembly());
+        services.AddLokiBulkDataProcessor(connectionString);
     }
 ```
 
