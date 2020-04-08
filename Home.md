@@ -13,7 +13,7 @@ The Bulk Processor can then be injected into the Constructor of your class as fo
 
     public ClassA(IBulkProcessor bulkProcessor)
     {
-	    _bulkProcessor = bulkProcessor;
+        _bulkProcessor = bulkProcessor;
     }
 ```
 
