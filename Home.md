@@ -238,3 +238,10 @@ The assembly method is an optional parameter - if not using any mappings there i
 See https://docs.microsoft.com/en-us/dotnet/api/system.reflection.assembly?view=netcore-3.1 for further information on how to use the Assembly class.
 
 **Note:** _Using a mapping is an all or nothing approach - you cannot mix and match this approach with the other approach of letting the Bulk Data Processor map the properties for you. For example, if you were to only map **PostTitle** data, then the Bulk Data Processor would only attempt to insert the PostTitle data into the database, with all other properties / columns copied as null values._
+
+
+### Donations
+
+If you have found this project helpful, please consider making a donation at the link below:
+
+https://www.paypal.com/paypalme2/StephenRebner?locale.x=en_GB
