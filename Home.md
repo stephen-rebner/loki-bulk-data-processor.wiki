@@ -120,8 +120,15 @@ The data table can then be saved as per the example below:
 
 There are two optional properties that can be set on the BulkProcessor class:
 
-* **TimeOut (Default 30)** - Number Of Seconds for the operation to complete before timing out;
+* **Timeout (Default 30)** - Number Of Seconds for the operation to complete before timing out;
 * **BatchSize (Default 5000)** - Number of rows in each batch sent to the server.
+
+Example usage:
+
+```C#
+  _bulkProcessor.Timeout = 50;
+  _bulkProcessor.BatchSize = 10000;
+```
 
 ## Mapping Support (Version 3+)
 
@@ -155,29 +162,32 @@ As an example, lets say we had the following table in the database:
 	</tbody>
 </table>
 
-And the following preexisting DTO object in the solution:
+And the following pre-existing DTO object in the solution:
 
 ```C#
   public class PostDto
   {
-      public string PostContent { get; set; }
       public string PostTitle { get; set; }
+      public string PostContent { get; set; }
       public string SomeBlogId { get; set; }
   }
 ```
 
-The DTO can be mapped by creating a new mapping class that inherits from the **ModelMapping** class under the **Loki.BulkDataProcessor.Mappings** namespace:
+The DTO can be mapped by creating a new mapping class that inherits from the **ModelMapping** base class, which is located under the **Loki.BulkDataProcessor.Mappings** namespace:
 
 ```C#
-  public PostDtoMapping()
+  public class PostDtoMapping : ModelMapping<PostDto>
   {
-      Map(x => x.PostTitle).ToDestinationColumn("Title");
-      Map(x => x.PostContent).ToDestinationColumn("Content");
-      Map(x => x.SomeBlogId).ToDestinationColumn("BlogId");
+      public PostDtoMapping()
+      {
+          Map(post => post.PostTitle).ToDestinationColumn("Title");
+          Map(post => post.PostContent).ToDestinationColumn("Content");
+          Map(post => post.SomeBlogId).ToDestinationColumn("BlogId");
+      }
   }
 ```
 
-Alternatively, if processing this data structure in the form of a Data Table, the following mapping class should be created which inherits from DataTableMapping, which is also located under the **Loki.BulkDataProcessor.Mappings** namespace:
+Alternatively, if processing this data structure in the form of a Data Table, the following mapping class should be created which inherits from the base DataTableMapping class, which is also located under the **Loki.BulkDataProcessor.Mappings** namespace:
 
 ```C#
   public class PostDataTableMapping : DataTableMapping
@@ -193,7 +203,7 @@ Alternatively, if processing this data structure in the form of a Data Table, th
   }
 ```
 
-The mapping above will be used for any data table created in memory which has a table name of "PostDataTable". Here is a code example of how this data table would be created:
+Note that we are overridding the *SourceTableName* property - this property will be used to map any data table held in memory which has a table name of "PostDataTable". Here is a code example of how this data table could be created:
 
 ```C#
   var dataTable = new DataTable 
@@ -225,6 +235,6 @@ In order for the mappings to be picked up, the Startup.cs filed needs to be upda
 
 The assembly method is an optional parameter - if not using any mappings there is no need to update the **AddLokiBulkDataProcessor()** method in the Startup class.
 
-See https://docs.microsoft.com/en-us/dotnet/api/system.reflection.assembly?view=netcore-3.1 for further Assembly class methods.
+See https://docs.microsoft.com/en-us/dotnet/api/system.reflection.assembly?view=netcore-3.1 for further information on how to use the Assembly class.
 
-**Note:** _Using a mapping is an all or nothing approach - you cannot mix and match this approach with the other approach of letting the Bulk Data Processor map the properties for you. For example, if you were to only map the **PostTitle** property / column, then the Bulk Data Processor would only attempt to insert this properties / column data into the database, with all other property / columns copied as null values._
+**Note:** _Using a mapping is an all or nothing approach - you cannot mix and match this approach with the other approach of letting the Bulk Data Processor map the properties for you. For example, if you were to only map **PostTitle** data, then the Bulk Data Processor would only attempt to insert the PostTitle data into the database, with all other properties / columns copied as null values._
