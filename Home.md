@@ -3,7 +3,10 @@
 The Bulk Data Processor must be setup using the Asp.Net Core Dependancy Injection framework by adding the <b>Loki.BulkDataProcessor.DependancyInjection</b> namespace into the StartUp.cs file, and adding the following code in the ConfigureServices() method:
 
 ```C#
-    services.AddLokiBulkDataProcessor(connectionString);
+    public void ConfigureServices(IServiceCollection services)
+    {
+        services.AddLokiBulkDataProcessor(connectionString, Assembly.GetExecutingAssembly());
+    }
 ```
 
 The Bulk Processor can then be injected into the Constructor of your class as follows:
