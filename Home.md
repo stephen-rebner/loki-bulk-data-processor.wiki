@@ -24,8 +24,8 @@ The Bulk Processor can then be injected into the Constructor of your class as fo
 
 The Bulk Data Processor has 2 methods available for saving data:
 
-* _bulkProcessor.SaveAsync(IEnumerable<YourModel>() models, string destinationTableName);
-* _bulkProcessor.SaveAsync(DataTable dataTable, string destinationTableName);
+* _bulkProcessor.SaveAsync(IEnumerable<YourModel> modelCollection, string destinationTableName);_
+* _bulkProcessor.SaveAsync(DataTable dataTable, string destinationTableName);_
 
 ### Saving an IEnumerable Collection
 
