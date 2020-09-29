@@ -243,7 +243,7 @@ See https://docs.microsoft.com/en-us/dotnet/api/system.reflection.assembly?view=
 
 By default, the Bulk Data Processor uses an internal transaction to manage commits to the database. From version 3.5.1+, an external transaction can be passed in via the Transaction property, allowing for greater control in regards to committing or rolling back transactions to the database.
 
-** Please note that this approach requires you to dispose of both the transaction you pass in, and the SqlConnection that created it. ** 
+**Please note that this approach requires you to dispose of both the transaction you pass in and the SqlConnection that created it.**
 
 Here is an example of how to pass an external transaction to the Bulk Data Processor:
 
