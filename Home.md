@@ -239,6 +239,37 @@ See https://docs.microsoft.com/en-us/dotnet/api/system.reflection.assembly?view=
 
 **Note:** _Using a mapping is an all or nothing approach - you cannot mix and match this approach with the other approach of letting the Bulk Data Processor map the properties for you. For example, if you were to only map **PostTitle** data, then the Bulk Data Processor would only attempt to insert the PostTitle data into the database, with all other properties / columns copied as null values._
 
+## Working With Transactions (Version 3.5.1+)
+
+By default, the Bulk Data Processor uses an internal transaction to manage commits to the database. From version 3.5.1+, an external transaction can be passed in via the Transaction property, allowing for greater control in regards to committing or rolling back transactions to the database.
+
+** Please note that this approach requires you to dispose of both the transaction you pass in, and the SqlConnection that created it. ** 
+
+Here is an example of how to pass an external transaction to the Bulk Data Processor:
+
+```C#
+  public async task SaveAsync()
+  {
+     // Create a new SQL Connection. Note the use of the using statement to dispose of the connection once we are done
+     using var sqlConnection = new SqlConnection("Your connection string");
+
+     // Open the connection - is required before a transaction can be started. 
+     sqlConnection.Open();
+
+     // Begin the transaction. Again, we make use of the using statement.
+     using var transaction = sqlConnection.BeginTransaction();
+ 
+     // pass the transaction to the Bulk Data Processor.
+     _bulkProcessor.Transaction = transaction;
+     
+     // Save the data
+     await _bulkProcessor.SaveAsync(yourModels, "Posts");
+
+     // Commit the transaction. The database will not be updated without this commit.
+     transaction.Commit();  
+  }
+```
+
 If you have found this project helpful, please consider making a donation at the link below:
 
 https://www.paypal.com/paypalme2/StephenRebner?locale.x=en_GB
