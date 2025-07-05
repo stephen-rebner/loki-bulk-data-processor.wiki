@@ -270,6 +270,21 @@ Here is an example of how to pass an external transaction to the Bulk Data Proce
   }
 ```
 
+## New Features in Version 5.5+
+
+<b>Saving from an IDataReader</b>
+
+```C# 
+    using var sqlConnection = new SqlConnection("Your connection string");
+    sqlConnection.Open();
+
+    using var cmd = new SqlCommand("SELECT * FROM TableA", sqlConnection);
+    using var reader = cmd.ExecuteReader();
+
+    await _bulkProcessor.SaveAsync(reader, "TableA");
+````
+
+
 If you have found this project helpful, please consider making a donation at the link below:
 
 https://www.paypal.com/paypalme2/StephenRebner?locale.x=en_GB
