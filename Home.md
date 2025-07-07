@@ -48,23 +48,23 @@ And:
 #### Saving from a DataTable
 
 ```c#
-    var table = new DataTable();
-    table.Columns.Add("ColumnA");
-    table.Columns.Add("ColumnB");
+  var table = new DataTable();
+  table.Columns.Add("ColumnA");
+  table.Columns.Add("ColumnB");
 
-    var row = table.NewRow();
-    row["ColumnA"] = 1;
-    row["ColumnB"] = "Value";
-    table.Rows.Add(row);
+  var row = table.NewRow();
+  row["ColumnA"] = 1;
+  row["ColumnB"] = "Value";
+  table.Rows.Add(row);
 
-    await _bulkProcessor.SaveAsync(table, "TableA");
+  await _bulkProcessor.SaveAsync(table, "TableA");
 ```
 
 ## Optional Settings
 
 ```c# 
-    _bulkProcessor.Timeout = 60;      // default: 30 seconds
-    _bulkProcessor.BatchSize = 10000; // default: 5000 rows
+  _bulkProcessor.Timeout = 60;      // default: 30 seconds
+  _bulkProcessor.BatchSize = 10000; // default: 5000 rows
 ```
 
 There are two optional properties that can be set on the BulkProcessor class:
@@ -84,46 +84,45 @@ Example usage:
 Use mapping when model or DataTable property names differ from the database schema.
 
 ```c#
-    public class PostDto
-    {
-        public string PostTitle { get; set; }
-        public string PostContent { get; set; }
-        public string SomeBlogId { get; set; }
-    }
+  public class PostDto
+  {
+      public string PostTitle { get; set; }
+      public string PostContent { get; set; }
+      public string SomeBlogId { get; set; }
+  }
 
-    public class PostDtoMapping : ModelMapping<PostDto>
-    {
-        public PostDtoMapping()
-        {
-            Map(p => p.PostTitle).ToDestinationColumn("Title");
-            Map(p => p.PostContent).ToDestinationColumn("Content");
-            Map(p => p.SomeBlogId).ToDestinationColumn("BlogId");
-        }
-    }
-
+  public class PostDtoMapping : ModelMapping<PostDto>
+  {
+      public PostDtoMapping()
+      {
+          Map(p => p.PostTitle).ToDestinationColumn("Title");
+          Map(p => p.PostContent).ToDestinationColumn("Content");
+          Map(p => p.SomeBlogId).ToDestinationColumn("BlogId");
+      }
+  }
 ```
 
 <b>Datatable, IDataReader, and JsonStream Mapping</b>
 
 ```c#
-    public class PostDataTableMapping : DataMapping 
-    {
-        public override string SourceTableName => "PostDataTable";
+  public class PostDataTableMapping : DataMapping 
+  {
+      public override string SourceTableName => "PostDataTable";
 
-        public PostDataTableMapping()
-        {
-            Map("PostTitle").ToDestinationColumn("Title");
-            Map("PostContent").ToDestinationColumn("Content");
-            Map("SomeBlogId").ToDestinationColumn("BlogId");
-        }
-}
+      public PostDataTableMapping()
+      {
+          Map("PostTitle").ToDestinationColumn("Title");
+          Map("PostContent").ToDestinationColumn("Content");
+          Map("SomeBlogId").ToDestinationColumn("BlogId");
+      }
+  }
 
 ```
 
 Registering Mappings
 
 ```c#
-    services.AddLokiBulkDataProcessor(connectionString, Assembly.GetAssembly(typeof(PostDtoMapping)));
+  services.AddLokiBulkDataProcessor(connectionString, Assembly.GetAssembly(typeof(PostDtoMapping)));
 ```
 
 
@@ -132,15 +131,15 @@ Registering Mappings
 Gain full control over commit/rollback operations:
 
 ```c#
-    using var connection = new SqlConnection(connectionString);
-    connection.Open();
+  using var connection = new SqlConnection(connectionString);
+  connection.Open();
 
-    using var transaction = connection.BeginTransaction();
-    _bulkProcessor.Transaction = transaction;
+  using var transaction = connection.BeginTransaction();
+  _bulkProcessor.Transaction = transaction;
 
-    await _bulkProcessor.SaveAsync(models, "Posts");
+  await _bulkProcessor.SaveAsync(models, "Posts");
 
-    transaction.Commit();
+  transaction.Commit();
 
 ```
 
@@ -149,8 +148,8 @@ Gain full control over commit/rollback operations:
 ### Saving from IDataReader
 
 ```c#
-    using var reader = command.ExecuteReader();
-    await _bulkProcessor.SaveAsync(reader, "TargetTable");
+  using var reader = command.ExecuteReader();
+  await _bulkProcessor.SaveAsync(reader, "TargetTable");
 ```
 
 ### Saving from JSON Stream
@@ -200,24 +199,24 @@ Enable internal diagnostics using:
 ### Custom ILoggerFactory
 
 ``` c#
-var loggerFactory = LoggerFactory.Create(builder =>
-{
-    builder.AddConsole();
-    builder.SetMinimumLevel(LogLevel.Information);
-});
+  var loggerFactory = LoggerFactory.Create(builder =>
+  { 
+      builder.AddConsole();
+      builder.SetMinimumLevel(LogLevel.Information);
+  });
 
-services.AddLokiBulkDataProcessor(connectionString, null, loggerFactory: loggerFactory);
+  services.AddLokiBulkDataProcessor(connectionString, null, loggerFactory: loggerFactory);
 
 ```
 
 ### Configuration Delegate
 
 ``` c#
-services.AddLokiBulkDataProcessor(connectionString, null, configureLogging: options =>
-{
-    options.EnableConsoleLogging = true;
-    options.MinimumLogLevel = LogLevel.Information;
-});
+  services.AddLokiBulkDataProcessor(connectionString, null, configureLogging: options =>
+  {
+      options.EnableConsoleLogging = true;
+      options.MinimumLogLevel = LogLevel.Information;
+  });
 
 ```
 
