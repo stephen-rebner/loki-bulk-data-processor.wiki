@@ -190,11 +190,29 @@ Gain full control over commit/rollback operations:
 
 ### 📚 Supported Column Types
 
-| Category         | Types                                                  |
-|------------------|--------------------------------------------------------|
-| Integer          | `int`, `int32`, `long`, `int64`, `short`, `int16`, `byte` |
-| Floating Point   | `decimal`, `double`, `float`, `single`                |
-| Other            | `bool`, `boolean`, `datetime`, `date`, `guid`, `char`, `string` |
+<table>
+  <thead style="background-color:#f0f0f0;">
+    <tr>
+      <th>Category</th>
+      <th>Types</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Integer</td>
+      <td><code>int</code>, <code>int32</code>, <code>long</code>, <code>int64</code>, <code>short</code>, <code>int16</code>, <code>byte</code></td>
+    </tr>
+    <tr>
+      <td>Floating Point</td>
+      <td><code>decimal</code>, <code>double</code>, <code>float</code>, <code>single</code></td>
+    </tr>
+    <tr>
+      <td>Other</td>
+      <td><code>bool</code>, <code>boolean</code>, <code>datetime</code>, <code>date</code>, <code>guid</code>, <code>char</code>, <code>string</code></td>
+    </tr>
+  </tbody>
+</table>
+
 
 
 Ensure data keys match columns and database schema exactly.
