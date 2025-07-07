@@ -20,7 +20,7 @@ Inject the processor into your class constructor:
   }
 ```
 
-⚙️ ### Usage
+### Usage
 
 🔁 Saving from an IEnumerable<T>
 
