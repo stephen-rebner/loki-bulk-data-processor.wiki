@@ -1,6 +1,6 @@
 ##📦 Instantiation / Dependency Injection
 
-The Bulk Data Processor must be setup using the Asp.Net Core Dependancy Injection framework by adding the <b>Loki.BulkDataProcessor.DependancyInjection</b> namespace into the Startup.cs file, and adding the following code in the ConfigureServices() method:
+The Bulk Data Processor must be configured via the **ASP.NET Core Dependency Injection** framework. 
 
 ```C#
   public void ConfigureServices(IServiceCollection services)
@@ -9,7 +9,7 @@ The Bulk Data Processor must be setup using the Asp.Net Core Dependancy Injectio
   }
 ```
 
-The Bulk Processor can then be injected into the Constructor of your class as follows:
+Inject the processor into your class constructor:
 
 ```C#
   private IBulkProcessor _bulkProcessor;
@@ -20,100 +20,44 @@ The Bulk Processor can then be injected into the Constructor of your class as fo
   }
 ```
 
-## ⚙️ Usage
+⚙️ ###Usage
 
-The Bulk Data Processor has 2 methods available for saving data:
+🔁 Saving from an IEnumerable<T>
 
 ```C# 
-  _bulkProcessor.SaveAsync(IEnumerable<YourModel> modelCollection, string destinationTableName);`
+  await _bulkProcessor.SaveAsync(IEnumerable<YourModel> modelCollection, string destinationTableName);
 ```
+
+Ensure your model properties match the database columns exactly.
 
 And:
 
 ```C#
-  _bulkProcessor.SaveAsync(DataTable dataTable, string destinationTableName);
-```
-
-### Saving an IEnumerable Collection
-
-When passing an IEnumerable collection to the SaveAsync() method, the Bulk Data Processor will attempt to match the Property names on your model object with the column names on your Database Table. 
-
-By default, in order for the for the Bulk Data Processor to be able to do this, the property names must match the column names on the destination database table *exactly*. The **destinationTableName** parameter must also match the table name you are saving to.
-
-For example, given this database table below:
-
-<table>
-	<thead>
-		<tr>
-			<td colspan="2">TableA</td>
-		</tr>
-	</thead>
-	<tbody>
-		<tr>
-			<td>ColumnA</td>
-			<td>int</td>
-		</tr>
-		<tr>
-			<td>ColumnB</td>
-			<td>nVarchar</td>
-		</tr>
-	</tbody>
-</table>
-
-A data model object would have to be created like the one below:
-
-```C#
   public class ModelObject
   {
-      public int ColumnA { get; set; }
-      public string ColumnB { get; set; }
+    public int ColumnA { get; set; }
+    public string ColumnB { get; set; }
   }
 ```
 
-The model object(s) can then be initialised as normal, added to an IEnumerable collection, and passed to the SaveAsync() method as per the following example:
-
-```C#
-  public async Task SaveModelsAsync()
-  {
-      var modelObject = new ModelObject
-      {
-          ColumnA = 1,
-          ColumnB = "A string value"
-      }
-
-      var modelList = new List<ModelObject> { modelObject };
-
-      await _bulkProcessor.SaveAsync(modelList, "TableA");
-  }
-```
-### Saving a DataTable Object
-
-The Bulk Data Processor can also process Asp.Net Core data tables, available in the **System.Data.DataTable** namespace.
-
-As per saving IEnumerable collections, the column names of the data table must also match the column names of the Database table. Given the previous example of the Database table above (**TableA**), the column headers can be added using the code below:
-
-```C#
-  var dataTable = new DataTable();
-
-  dataTable.Columns.Add(new DataColumn("ColumnA"));
-  dataTable.Columns.Add(new DataColumn("ColumnB"));
+```c#
+    var model = new ModelObject { ColumnA = 1, ColumnB = "Value" };
+    await _bulkProcessor.SaveAsync(new[] { model }, "TableA");
 ```
 
-DataRows can then be added to the Data Table:
+📊 ###Saving from a DataTable
 
-```C#
-  var dataRow = dataTable.NewRow();
+```c#
+    var table = new DataTable();
+    table.Columns.Add("ColumnA");
+    table.Columns.Add("ColumnB");
 
-  dataRow["ColummA"] = 1;
-  dataRow["ColumnB"] = "A string value";
+    var row = table.NewRow();
+    row["ColumnA"] = 1;
+    row["ColumnB"] = "Value";
+    table.Rows.Add(row);
 
-  dataTable.Rows.Add(dataRow);
-```
-
-The data table can then be saved as per the example below:
-
-```C#
-  await _bulkProcessor.SaveAsync(dataTable, "TableA");
+    await _bulkProcessor.SaveAsync(table, "TableA");
 ```
 
 ## Optional Settings
