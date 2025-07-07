@@ -22,7 +22,7 @@ Inject the processor into your class constructor:
 
 ### ⚙️ Usage
 
-#### Saving from an IEnumerable<T>
+#### 🔁 Saving from an IEnumerable<T>
 
 ```C# 
   await _bulkProcessor.SaveAsync(IEnumerable<YourModel> modelCollection, string destinationTableName);
@@ -45,7 +45,7 @@ And:
     await _bulkProcessor.SaveAsync(new[] { model }, "TableA");
 ```
 
-#### Saving from a DataTable
+#### 📊 Saving from a DataTable
 
 ```c#
   var table = new DataTable();
@@ -60,7 +60,7 @@ And:
   await _bulkProcessor.SaveAsync(table, "TableA");
 ```
 
-## Optional Settings
+## ⏱️ Optional Settings
 
 ```c# 
   _bulkProcessor.Timeout = 60;      // default: 30 seconds
@@ -79,9 +79,11 @@ Example usage:
   _bulkProcessor.BatchSize = 10000;
 ```
 
-## Mapping Support (Version 3+)
+## 🧭 Mapping Support (Version 3+)
 
 Use mapping when model or DataTable property names differ from the database schema.
+
+#### ✅ Model Mapping
 
 ```c#
   public class PostDto
@@ -102,7 +104,7 @@ Use mapping when model or DataTable property names differ from the database sche
   }
 ```
 
-<b>Datatable, IDataReader, and JsonStream Mapping</b>
+#### 🧾 Datatable, IDataReader, and JsonStream Mapping 
 
 ```c#
   public class PostDataTableMapping : DataMapping 
@@ -119,14 +121,14 @@ Use mapping when model or DataTable property names differ from the database sche
 
 ```
 
-Registering Mappings
+### 🧩 Registering Mappings
 
 ```c#
   services.AddLokiBulkDataProcessor(connectionString, Assembly.GetAssembly(typeof(PostDtoMapping)));
 ```
 
 
-## Transaction Support (v3.5.1+)
+## 🔄 Transaction Support (v3.5.1+)
 
 Gain full control over commit/rollback operations:
 
@@ -143,26 +145,26 @@ Gain full control over commit/rollback operations:
 
 ```
 
-## New Features in Version 5.5+
+## 🚀 New Features in Version 5.5+
 
-### Saving from IDataReader
+### 📤 Saving from IDataReader
 
 ```c#
   using var reader = command.ExecuteReader();
   await _bulkProcessor.SaveAsync(reader, "TargetTable");
 ```
 
-### Saving from JSON Stream
+### 🧬 Saving from JSON Stream
 
 ```c#
    using var jsonStream = File.OpenRead("users.json");
    await _bulkProcessor.SaveAsync(jsonStream);
 ```
 
-### JSON Format
+### 🧱 JSON Format
 
 ```json
- {
+{
   "tableName": "Users",
   "columns": [
     { "name": "UserId", "type": "int" },
@@ -198,11 +200,11 @@ Ensure data keys match columns and database schema exactly.
 | Floating Point   | `decimal`, `double`, `float`, `single`                |
 | Other            | `bool`, `boolean`, `datetime`, `date`, `guid`, `char`, `string` |
 
-## Structured Logging Support (v5.5+)
+## 📓 Structured Logging Support (v5.5+)
 
 Enable internal diagnostics using:
 
-### Custom ILoggerFactory
+### 🧱 Custom ILoggerFactory
 
 ``` c#
   var loggerFactory = LoggerFactory.Create(builder =>
@@ -215,7 +217,7 @@ Enable internal diagnostics using:
 
 ```
 
-### Configuration Delegate
+### 🪛 Configuration Delegate
 
 ``` c#
   services.AddLokiBulkDataProcessor(connectionString, null, configureLogging: options =>
@@ -226,7 +228,7 @@ Enable internal diagnostics using:
 
 ```
 
-## Support the Project
+## 💖 Support the Project
 
 If this library has helped you, please consider supporting it:
 
