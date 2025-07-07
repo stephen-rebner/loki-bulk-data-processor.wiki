@@ -193,8 +193,36 @@ Supported Column Types
 
 Ensure data keys match columns and database schema exactly.
 
+## Structured Logging Support (v5.5+)
 
+Enable internal diagnostics using:
 
-If you have found this project helpful, please consider making a donation at the link below:
+### Custom ILoggerFactory
 
-https://www.paypal.com/paypalme2/StephenRebner?locale.x=en_GB
+``` c#
+var loggerFactory = LoggerFactory.Create(builder =>
+{
+    builder.AddConsole();
+    builder.SetMinimumLevel(LogLevel.Information);
+});
+
+services.AddLokiBulkDataProcessor(connectionString, null, loggerFactory: loggerFactory);
+
+```
+
+### Configuration Delegate
+
+``` c#
+services.AddLokiBulkDataProcessor(connectionString, null, configureLogging: options =>
+{
+    options.EnableConsoleLogging = true;
+    options.MinimumLogLevel = LogLevel.Information;
+});
+
+```
+
+## Support the Project
+
+If this library has helped you, please consider supporting it:
+
+👉 <a href="https://www.paypal.com/paypalme2/StephenRebner?locale.x=en_GB">Donate via PayPal</a>
