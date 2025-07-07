@@ -3,21 +3,21 @@
 The Bulk Data Processor must be configured via the **ASP.NET Core Dependency Injection** framework. 
 
 ```C#
-  public void ConfigureServices(IServiceCollection services)
-  {
-      services.AddLokiBulkDataProcessor(connectionString);
-  }
+public void ConfigureServices(IServiceCollection services)
+{
+    services.AddLokiBulkDataProcessor(connectionString);
+}
 ```
 
 Inject the processor into your class constructor:
 
 ```C#
-  private IBulkProcessor _bulkProcessor;
+private IBulkProcessor _bulkProcessor;
 
-  public ClassA(IBulkProcessor bulkProcessor)
-  {
-      _bulkProcessor = bulkProcessor;
-  }
+public ClassA(IBulkProcessor bulkProcessor)
+{
+    _bulkProcessor = bulkProcessor;
+}
 ```
 
 ### ⚙️ Usage
@@ -25,7 +25,7 @@ Inject the processor into your class constructor:
 #### 🔁 Saving from an IEnumerable<T>
 
 ```C# 
-  await _bulkProcessor.SaveAsync(IEnumerable<YourModel> modelCollection, string destinationTableName);
+await _bulkProcessor.SaveAsync(IEnumerable<YourModel> modelCollection, string destinationTableName);
 ```
 
 Ensure your model properties match the database columns exactly.
@@ -33,50 +33,38 @@ Ensure your model properties match the database columns exactly.
 And:
 
 ```C#
-  public class ModelObject
-  {
-    public int ColumnA { get; set; }
-    public string ColumnB { get; set; }
-  }
+public class ModelObject
+{
+  public int ColumnA { get; set; }
+  public string ColumnB { get; set; }
+}
 ```
 
 ```c#
-    var model = new ModelObject { ColumnA = 1, ColumnB = "Value" };
-    await _bulkProcessor.SaveAsync(new[] { model }, "TableA");
+var model = new ModelObject { ColumnA = 1, ColumnB = "Value" };
+await _bulkProcessor.SaveAsync(new[] { model }, "TableA");
 ```
 
 #### 📊 Saving from a DataTable
 
 ```c#
-  var table = new DataTable();
-  table.Columns.Add("ColumnA");
-  table.Columns.Add("ColumnB");
+var table = new DataTable();
+table.Columns.Add("ColumnA");
+table.Columns.Add("ColumnB");
 
-  var row = table.NewRow();
-  row["ColumnA"] = 1;
-  row["ColumnB"] = "Value";
-  table.Rows.Add(row);
+var row = table.NewRow();
+row["ColumnA"] = 1;
+row["ColumnB"] = "Value";
+table.Rows.Add(row);
 
-  await _bulkProcessor.SaveAsync(table, "TableA");
+await _bulkProcessor.SaveAsync(table, "TableA");
 ```
 
 ## ⏱️ Optional Settings
 
 ```c# 
-  _bulkProcessor.Timeout = 60;      // default: 30 seconds
-  _bulkProcessor.BatchSize = 10000; // default: 5000 rows
-```
-
-There are two optional properties that can be set on the BulkProcessor class:
-
-* **Timeout (Default 30)** - Number Of Seconds for the operation to complete before timing out;
-* **BatchSize (Default 5000)** - Number of rows in each batch sent to the server.
-
-Example usage:
-
-```C#
-  _bulkProcessor.Timeout = 50;
-  _bulkProcessor.BatchSize = 10000;
+_bulkProcessor.Timeout = 60;      // default: 30 seconds
+_bulkProcessor.BatchSize = 10000; // default: 5000 rows
 ```
 
 ## 🧭 Mapping Support (Version 3+)
@@ -86,38 +74,38 @@ Use mapping when model or DataTable property names differ from the database sche
 #### ✅ Model Mapping
 
 ```c#
-  public class PostDto
-  {
-      public string PostTitle { get; set; }
-      public string PostContent { get; set; }
-      public string SomeBlogId { get; set; }
-  }
+public class PostDto
+{
+    public string PostTitle { get; set; }
+    public string PostContent { get; set; }
+    public string SomeBlogId { get; set; }
+}
 
-  public class PostDtoMapping : ModelMapping<PostDto>
-  {
-      public PostDtoMapping()
-      {
-          Map(p => p.PostTitle).ToDestinationColumn("Title");
-          Map(p => p.PostContent).ToDestinationColumn("Content");
-          Map(p => p.SomeBlogId).ToDestinationColumn("BlogId");
-      }
-  }
+public class PostDtoMapping : ModelMapping<PostDto>
+{
+    public PostDtoMapping()
+    {
+        Map(p => p.PostTitle).ToDestinationColumn("Title");
+        Map(p => p.PostContent).ToDestinationColumn("Content");
+        Map(p => p.SomeBlogId).ToDestinationColumn("BlogId");
+    }
+}
 ```
 
 #### 🧾 Datatable Mapping 
 
 ```c#
-  public class PostDataTableMapping : DataTableMapping 
-  {
-      public override string SourceTableName => "PostDataTable";
+public class PostDataTableMapping : DataTableMapping 
+{
+    public override string SourceTableName => "PostDataTable";
 
-      public PostDataTableMapping()
-      {
-          Map("PostTitle").ToDestinationColumn("Title");
-          Map("PostContent").ToDestinationColumn("Content");
-          Map("SomeBlogId").ToDestinationColumn("BlogId");
-      }
-  }
+    public PostDataTableMapping()
+    {
+        Map("PostTitle").ToDestinationColumn("Title");
+        Map("PostContent").ToDestinationColumn("Content");
+        Map("SomeBlogId").ToDestinationColumn("BlogId");
+    }
+}
 
 ```
 
@@ -128,23 +116,23 @@ As of version 5.5, DataTableMapping has been renamed to DataMapping to reflect i
 Here's an example of a mapping class that can be used across all three data formats
 
 ```c#
-  public class PostDataTableMapping : DataMapping
-  {
-      public override string SourceTableName => "PostDataTable";
+public class PostDataTableMapping : DataMapping
+{
+    public override string SourceTableName => "PostDataTable";
 
-      public PostDataTableMapping()
-      {
-          Map("PostTitle").ToDestinationColumn("Title");
-          Map("PostContent").ToDestinationColumn("Content");
-          Map("SomeBlogId").ToDestinationColumn("BlogId");
-      }
-  }
+    public PostDataTableMapping()
+    {
+        Map("PostTitle").ToDestinationColumn("Title");
+        Map("PostContent").ToDestinationColumn("Content");
+        Map("SomeBlogId").ToDestinationColumn("BlogId");
+    }
+}
 ```
 
 ### 🧩 Registering Mappings
 
 ```c#
-  services.AddLokiBulkDataProcessor(connectionString, Assembly.GetAssembly(typeof(PostDtoMapping)));
+services.AddLokiBulkDataProcessor(connectionString, Assembly.GetAssembly(typeof(PostDtoMapping)));
 ```
 
 
@@ -153,15 +141,15 @@ Here's an example of a mapping class that can be used across all three data form
 Gain full control over commit/rollback operations:
 
 ```c#
-  using var connection = new SqlConnection(connectionString);
-  connection.Open();
+using var connection = new SqlConnection(connectionString);
+connection.Open();
 
-  using var transaction = connection.BeginTransaction();
-  _bulkProcessor.Transaction = transaction;
+using var transaction = connection.BeginTransaction();
+_bulkProcessor.Transaction = transaction;
 
-  await _bulkProcessor.SaveAsync(models, "Posts");
+await _bulkProcessor.SaveAsync(models, "Posts");
 
-  transaction.Commit();
+transaction.Commit();
 
 ```
 
@@ -170,15 +158,15 @@ Gain full control over commit/rollback operations:
 ### 📤 Saving from IDataReader
 
 ```c#
-  using var reader = command.ExecuteReader();
-  await _bulkProcessor.SaveAsync(reader, "TargetTable");
+using var reader = command.ExecuteReader();
+await _bulkProcessor.SaveAsync(reader, "TargetTable");
 ```
 
 ### 🧬 Saving from JSON Stream
 
 ```c#
-   using var jsonStream = File.OpenRead("users.json");
-   await _bulkProcessor.SaveAsync(jsonStream);
+using var jsonStream = File.OpenRead("users.json");
+await _bulkProcessor.SaveAsync(jsonStream);
 ```
 
 ### 🧱 JSON Format
@@ -227,24 +215,24 @@ Enable internal diagnostics using:
 ### 🧱 Custom ILoggerFactory
 
 ``` c#
-  var loggerFactory = LoggerFactory.Create(builder =>
-  { 
-      builder.AddConsole();
-      builder.SetMinimumLevel(LogLevel.Information);
-  });
+var loggerFactory = LoggerFactory.Create(builder =>
+{ 
+    builder.AddConsole();
+    builder.SetMinimumLevel(LogLevel.Information);
+});
 
-  services.AddLokiBulkDataProcessor(connectionString, null, loggerFactory: loggerFactory);
+services.AddLokiBulkDataProcessor(connectionString, null, loggerFactory: loggerFactory);
 
 ```
 
 ### 🪛 Configuration Delegate
 
 ``` c#
-  services.AddLokiBulkDataProcessor(connectionString, null, configureLogging: options =>
-  {
-      options.EnableConsoleLogging = true;
-      options.MinimumLogLevel = LogLevel.Information;
-  });
+services.AddLokiBulkDataProcessor(connectionString, null, configureLogging: options =>
+{
+    options.EnableConsoleLogging = true;
+    options.MinimumLogLevel = LogLevel.Information;
+});
 
 ```
 
