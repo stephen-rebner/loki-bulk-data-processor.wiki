@@ -22,7 +22,7 @@ Inject the processor into your class constructor:
 
 ### Usage
 
-🔁 Saving from an IEnumerable<T>
+#### Saving from an IEnumerable<T>
 
 ```C# 
   await _bulkProcessor.SaveAsync(IEnumerable<YourModel> modelCollection, string destinationTableName);
@@ -45,7 +45,7 @@ And:
     await _bulkProcessor.SaveAsync(new[] { model }, "TableA");
 ```
 
-📊 ###Saving from a DataTable
+#### Saving from a DataTable
 
 ```c#
     var table = new DataTable();
