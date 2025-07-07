@@ -3,10 +3,10 @@
 The Bulk Data Processor must be configured via the **ASP.NET Core Dependency Injection** framework. 
 
 ```C#
-  public void ConfigureServices(IServiceCollection services)
-  {
-      services.AddLokiBulkDataProcessor(connectionString);
-  }
+public void ConfigureServices(IServiceCollection services)
+{
+    services.AddLokiBulkDataProcessor(connectionString);
+}
 ```
 
 Inject the processor into your class constructor:
