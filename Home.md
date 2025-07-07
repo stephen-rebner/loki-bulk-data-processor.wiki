@@ -104,10 +104,10 @@ Use mapping when model or DataTable property names differ from the database sche
   }
 ```
 
-#### 🧾 Datatable, IDataReader, and JsonStream Mapping 
+#### 🧾 Datatable Mapping 
 
 ```c#
-  public class PostDataTableMapping : DataMapping 
+  public class PostDataTableMapping : DataTableMapping 
   {
       public override string SourceTableName => "PostDataTable";
 
@@ -119,6 +119,26 @@ Use mapping when model or DataTable property names differ from the database sche
       }
   }
 
+```
+
+## 🧾 Data Mapping for DataTable, IDataReader, and JSON Stream (v5.5+)
+
+As of version 5.5, DataTableMapping has been renamed to DataMapping to reflect its extended support for IDataReader and streamed JSON sources.
+
+Here's an example of a mapping class that can be used across all three data formats
+
+```c#
+  public class PostDataTableMapping : DataMapping
+  {
+      public override string SourceTableName => "PostDataTable";
+
+      public PostDataTableMapping()
+      {
+          Map("PostTitle").ToDestinationColumn("Title");
+          Map("PostContent").ToDestinationColumn("Content");
+          Map("SomeBlogId").ToDestinationColumn("BlogId");
+      }
+  }
 ```
 
 ### 🧩 Registering Mappings
