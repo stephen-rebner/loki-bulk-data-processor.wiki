@@ -62,6 +62,11 @@ And:
 
 ## Optional Settings
 
+```c# 
+    _bulkProcessor.Timeout = 60;      // default: 30 seconds
+    _bulkProcessor.BatchSize = 10000; // default: 5000 rows
+```
+
 There are two optional properties that can be set on the BulkProcessor class:
 
 * **Timeout (Default 30)** - Number Of Seconds for the operation to complete before timing out;
@@ -76,157 +81,118 @@ Example usage:
 
 ## Mapping Support (Version 3+)
 
-The Bulk Data Processor now supports mapping for both model objects and data tables, in which the properties / columns do not match the column names of the destination database table.
+Use mapping when model or DataTable property names differ from the database schema.
 
-As an example, lets say we had the following table in the database:
+```c#
+    public class PostDto
+    {
+        public string PostTitle { get; set; }
+        public string PostContent { get; set; }
+        public string SomeBlogId { get; set; }
+    }
 
-<table>
-	<thead>
-		<tr>
-			<td colspan="2">Posts</td>
-		</tr>
-	</thead>
-	<tbody>
-		<tr>
-			<td>Id</td>
-			<td>int</td>
-		</tr>
-		<tr>
-			<td>Title</td>
-			<td>nVarchar</td>
-		</tr>
-                 <tr>
-			<td>Content</td>
-			<td>nVarchar</td>
-		</tr>
-                 <tr>
-			<td>BlogId</td>
-			<td>int</td>
-		</tr>
-	</tbody>
-</table>
+    public class PostDtoMapping : ModelMapping<PostDto>
+    {
+        public PostDtoMapping()
+        {
+            Map(p => p.PostTitle).ToDestinationColumn("Title");
+            Map(p => p.PostContent).ToDestinationColumn("Content");
+            Map(p => p.SomeBlogId).ToDestinationColumn("BlogId");
+        }
+    }
 
-And the following pre-existing DTO object in the solution:
-
-```C#
-  public class PostDto
-  {
-      public string PostTitle { get; set; }
-      public string PostContent { get; set; }
-      public string SomeBlogId { get; set; }
-  }
 ```
 
-The DTO can be mapped by creating a new mapping class that inherits from the **ModelMapping** base class, which is located under the **Loki.BulkDataProcessor.Mappings** namespace:
+<b>Datatable, IDataReader, and JsonStream Mapping</b>
 
-```C#
-  public class PostDtoMapping : ModelMapping<PostDto>
-  {
-      public PostDtoMapping()
-      {
-          Map(post => post.PostTitle).ToDestinationColumn("Title");
-          Map(post => post.PostContent).ToDestinationColumn("Content");
-          Map(post => post.SomeBlogId).ToDestinationColumn("BlogId");
-      }
-  }
+```c#
+    public class PostDataTableMapping : DataMapping 
+    {
+        public override string SourceTableName => "PostDataTable";
+
+        public PostDataTableMapping()
+        {
+            Map("PostTitle").ToDestinationColumn("Title");
+            Map("PostContent").ToDestinationColumn("Content");
+            Map("SomeBlogId").ToDestinationColumn("BlogId");
+        }
+}
+
 ```
 
-Alternatively, if processing this data structure in the form of a Data Table, the following mapping class should be created which inherits from the base DataTableMapping class, which is also located under the **Loki.BulkDataProcessor.Mappings** namespace:
+Registering Mappings
 
-```C#
-  public class PostDataTableMapping : DataTableMapping
-  {
-     public override string SourceTableName => "PostDataTable";
-
-     public PostDataTableMapping()
-     {
-        Map("PostTitle").ToDestinationColumn("Title");
-        Map("PostContent").ToDestinationColumn("Content");
-        Map("SomeBlogId").ToDestinationColumn("BlogId");
-     }
-  }
+```c#
+    services.AddLokiBulkDataProcessor(connectionString, Assembly.GetAssembly(typeof(PostDtoMapping)));
 ```
 
-Note that we are overridding the *SourceTableName* property - this property will be used to map any data table held in memory which has a table name of "PostDataTable". Here is a code example of how this data table could be created:
 
-```C#
-  var dataTable = new DataTable 
-  { 
-     TableName = "PostDataTable" 
-  };
+## Transaction Support (v3.5.1+)
 
-  dataTable.Columns.Add(new DataColumn("PostTitle"));
-  dataTable.Columns.Add(new DataColumn("PostContent"));
-  dataTable.Columns.Add(new DataColumn("SomeBlogId"));
+Gain full control over commit/rollback operations:
 
-  var dataRow = dataTable.NewRow();
+```c#
+    using var connection = new SqlConnection(connectionString);
+    connection.Open();
 
-  dataRow["PostTitle"] = "A title";
-  dataRow["PostContent"] = "Some content";
-  dataRow["SomeBlogId"] = 1;
+    using var transaction = connection.BeginTransaction();
+    _bulkProcessor.Transaction = transaction;
 
-  dataTable.Rows.Add(dataRow);
-```
+    await _bulkProcessor.SaveAsync(models, "Posts");
 
-In order for the mappings to be picked up, the Startup.cs file needs to be updated to include the Assembly that the mapping classes are located in. Here is an example of doing this, using the **GetAssembly()** method and passing in the type of the PostDtoMapping, which will load the assembly to which the mapping belongs:
+    transaction.Commit();
 
-```C#
-  public void ConfigureServices(IServiceCollection services)
-  {
-      services.AddLokiBulkDataProcessor(connectionString, Assembly.GetAssembly(typeof(PostDtoMapping)));
-  }
-```
-
-The assembly method is an optional parameter - if not using any mappings there is no need to update the **AddLokiBulkDataProcessor()** method in the Startup class.
-
-See https://docs.microsoft.com/en-us/dotnet/api/system.reflection.assembly?view=netcore-3.1 for further information on how to use the Assembly class.
-
-**Note:** _Using a mapping is an all or nothing approach - you cannot mix and match this approach with the other approach of letting the Bulk Data Processor map the properties for you. For example, if you were to only map **PostTitle** data, then the Bulk Data Processor would only attempt to insert the PostTitle data into the database, with all other properties / columns copied as null values._
-
-## Working With Transactions (Version 3.5.1+)
-
-By default, the Bulk Data Processor uses an internal transaction to manage commits to the database. From version 3.5.1+, an external transaction can be passed in via the Transaction property, allowing for greater control in regards to committing or rolling back transactions to the database.
-
-**Please note that this approach requires you to dispose of both the transaction you pass in and the SqlConnection that created it.**
-
-Here is an example of how to pass an external transaction to the Bulk Data Processor:
-
-```C#
-  public async task SaveAsync()
-  {
-     // Create a new SQL Connection. Note the use of the using statement to dispose of the connection once we are done
-     using var sqlConnection = new SqlConnection("Your connection string");
-
-     // Open the connection - is required before a transaction can be started. 
-     sqlConnection.Open();
-
-     // Begin the transaction. Again, we make use of the using statement.
-     using var transaction = sqlConnection.BeginTransaction();
- 
-     // pass the transaction to the Bulk Data Processor.
-     _bulkProcessor.Transaction = transaction;
-     
-     // Save the data
-     await _bulkProcessor.SaveAsync(yourModels, "Posts");
-
-     // Commit the transaction. The database will not be updated without this commit.
-     transaction.Commit();  
-  }
 ```
 
 ## New Features in Version 5.5+
 
-<b>Saving from an IDataReader</b>
+### Saving from IDataReader
 
-```C# 
-    using var sqlConnection = new SqlConnection("Your connection string");
-    sqlConnection.Open();
+```c#
+    using var reader = command.ExecuteReader();
+    await _bulkProcessor.SaveAsync(reader, "TargetTable");
+```
 
-    using var cmd = new SqlCommand("SELECT * FROM TableA", sqlConnection);
-    using var reader = cmd.ExecuteReader();
+### Saving from JSON Stream
 
-    await _bulkProcessor.SaveAsync(reader, "TableA");
-````
+```c#
+   using var jsonStream = File.OpenRead("users.json");
+   await _bulkProcessor.SaveAsync(jsonStream);
+```
+
+### JSON Format
+
+```json
+ {
+  "tableName": "Users",
+  "columns": [
+    { "name": "UserId", "type": "int" },
+    { "name": "FirstName", "type": "string" },
+    { "name": "LastName", "type": "string" },
+    { "name": "Email", "type": "string" },
+    { "name": "DateOfBirth", "type": "datetime" },
+    { "name": "IsActive", "type": "bool" },
+    { "name": "LastLogin", "type": "datetime" }
+  ],
+  "data": [
+    {
+      "UserId": 1,
+      "FirstName": "Alice",
+      "LastName": "Johnson",
+      "Email": "alice@example.com",
+      "DateOfBirth": "1990-05-12T00:00:00",
+      "IsActive": true,
+      "LastLogin": "2025-07-01T14:30:00"
+    }
+  ]
+}
+
+```
+
+Supported Column Types
+
+Ensure data keys match columns and database schema exactly.
+
 
 
 If you have found this project helpful, please consider making a donation at the link below:
